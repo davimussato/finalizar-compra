@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finalização de Compra</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Finalização de Compra</h1>
+    </header>
+
+    
+    <div id="finalizationModal" class="cart-modal">
+        <div class="cart-content">
+            <h3>Finalizar Compra</h3>
+
+            
+            <form id="purchaseForm" onsubmit="submitPurchase(event)">
+                
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" required /><br><br>
+
+                
+                <label for="endereco">Endereço de Entrega:</label>
+                <input type="text" id="endereco" required /><br><br>
+
+                
+                <h4>Escolha o Método de Pagamento:</h4>
+                <input type="radio" id="cartao" name="metodo_pagamento" value="cartao" required />
+                <label for="cartao">Cartão de Crédito</label><br>
+                <input type="radio" id="pix" name="metodo_pagamento" value="pix" required />
+                <label for="pix">PIX</label><br>
+                <input type="radio" id="boleto" name="metodo_pagamento" value="boleto" required />
+                <label for="boleto">Boleto Bancário</label><br><br>
+
+                
+                <label for="termos">Aceito os <a href="#">termos e condições</a>:</label>
+                <input type="checkbox" id="termos" required /><br><br>
+
+                
+                <button type="submit">Confirmar Compra</button>
+            </form>
+
+            
+            <button onclick="closeFinalizationModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        
+        function openFinalizationModal() {
+            document.getElementById("finalizationModal").style.display = "flex";
+        }
+
+        
+        function closeFinalizationModal() {
+            document.getElementById("finalizationModal").style.display = "none";
+        }
+
+        
+        function submitPurchase(event) {
+            event.preventDefault();  
+
+            const nome = document.getElementById("nome").value;
+            const endereco = document.getElementById("endereco").value;
+            const metodoPagamento = document.querySelector('input[name="metodo_pagamento"]:checked').value;
+            const termosAceitos = document.getElementById("termos").checked;
+
+            
+            if (!termosAceitos) {
+                alert("Você deve aceitar os termos e condições para continuar.");
+                return;
+            }
+
+            
+            alert(`Compra realizada com sucesso!\n\nNome: ${nome}\nEndereço: ${endereco}\nMétodo de pagamento: ${metodoPagamento}`);
+
+            
+            document.getElementById("purchaseForm").reset();
+            closeFinalizationModal();  
+        }
+
+        
+        window.onload = function() {
+            openFinalizationModal();
+        };
+    </script>
+</body>
+</html>
